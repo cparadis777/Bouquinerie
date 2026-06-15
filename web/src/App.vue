@@ -5,8 +5,9 @@
   const route = useRoute();
 </script>
 
-<template>
-  <AppLayout v-if="route.meta.layout !== 'blank'">
+<template v-if="!route.meta.blank">
+  <div v-if="!route.meta.blank">
+  <AppLayout >
     <suspense>
       <template #default>
         <router-view />
@@ -19,6 +20,20 @@
       </template>
     </suspense>
   </AppLayout>
+  </div>
+  <div v-else>
+    <suspense>
+      <template #default>
+        <router-view />
+      </template>
+      <template #fallback>
+        <div class="loading-fallback">
+          <div class="spinner" />
+          <p class="loading-text">Loading...</p>
+        </div>
+      </template>
+    </suspense>
+  </div>
 </template>
 
 <style scoped>

@@ -23,6 +23,7 @@
         <input id="pw-confirm" v-model="password_confirm" type="password" required />
       </div>
       <p style="color: var(--error)" v-if="error">{{ error }}</p>
+      <p><a href="/login">Already have an account? Login here.</a></p>
       <button class="btn" type="submit" :disabled="loading">
         {{ loading ? "Signing Up..." : "Sign Up" }}
       </button>

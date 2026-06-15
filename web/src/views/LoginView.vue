@@ -11,6 +11,7 @@
         <input id="pw" v-model="password" type="password" required />
       </div>
       <p style="color: var(--error)" v-if="error">{{ error }}</p>
+      <p><a href="/register">Don't have an account? Register here.</a></p>
       <button class="btn" type="submit" :disabled="loading">
         {{ loading ? "Logging in..." : "Login" }}
       </button>
@@ -45,8 +46,4 @@
       loading.value = false
     }
   }
-
-
-
-
 </script>
